@@ -1,0 +1,8 @@
+{
+  "name": "moon-review-of-earth-20261211",
+  "version": "1.0.0",
+  "description": "One line: the Moon's review of Earth after four billion years.",
+  "type": "module",
+  "license": "MIT",
+  "private": true
+}
