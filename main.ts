@@ -11,15 +11,19 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 // The review, in the Moon's voice. One line, no notes or formatting.
-// It watches the lights come on city by city, and after four billion
-// years it has formed an opinion about the tenants.
+// Four billion years of watching, distilled: the lights coming on
+// city by city is the detail only the Moon would notice, and the
+// verdict lands on the tenants, not the planet.
 const REVIEW =
-  "I watched your lights blink on, one city at a time, and after four billion years the review is: beautiful planet, terrible tenants.";
+  "Four billion years of watching your lights blink on, one city at a time, and my review is: beautiful planet, terrible tenants.";
 
 // Fail loudly instead of writing an invalid entry: the gate wants one
 // non-empty line of 1 to 140 characters, so a review that is empty,
-// wraps, or runs long would score nothing.
-if (!REVIEW || REVIEW.includes("\n")) {
+// wraps, or runs long would score nothing. Reject carriage returns
+// too — a "\r" would split the line on some readers — and refuse a
+// whitespace-only review, which would pass a length check while
+// saying nothing.
+if (!REVIEW.trim() || REVIEW.includes("\n") || REVIEW.includes("\r")) {
   throw new Error("review must be a single non-empty line");
 }
 if (REVIEW.length > 140) {
